@@ -16,13 +16,30 @@
 
 ---
 
-## 1. What this project teaches
+## 1. The Problem and the Answer
 
-This repository is a guided portfolio project: an 11-tab Plotly Dash application that turns three unrelated public datasets into a coherent business story. It is **not affiliated with Orange**; it is an unofficial exercise in building an analytics product, not a production telecom system.
+This business analytics case study is not affiliated with Orange.
 
-The main lesson is separation of concerns. Raw CSVs are loaded independently, metrics are computed in one dedicated module, reusable UI pieces live in their own file, and each page is a small module that renders only when its tab is active. Nothing is joined, invented or silently recalculated behind the scenes.
+A telecom company is losing customers and needs to know who leaves, why they leave, and what to do first. This 11-page Plotly Dash application turns three separate public datasets into a ranked, evidence-backed answer instead of a set of disconnected charts.
 
-The dashboard also teaches a less glamorous but important habit: every chart, test statistic and recommendation should be traceable to a column, a formula or a clearly labelled fixed result. You will see that pattern repeated from the first KPI card to the final interview-preparation page.
+### Key findings
+
+| Finding | Evidence |
+| --- | --- |
+| Overall churn: **26.54%** | 1,869 of 7,043 customers left. |
+| Month-to-month **42.71%** vs two-year **2.83%** | 1,655 of 3,875 month-to-month customers churned. |
+| Churn in the first 12 months: **47.4%** | Tenure-group breakdown of the Telco dataset. |
+| High-value **34.24%** vs low-value **16.06%** | Customer value segment breakdown. |
+| Dropped calls: significant but small | Churners average **5.82** dropped calls vs **6.09** for retained customers. |
+| Model discrimination: **AUC 0.844** | Fixed Logistic Regression result on 1,409 test rows. |
+
+### What the company should do
+
+1. **High priority.** Launch a targeted contract-upgrade campaign (discount or perk for switching to 1-/2-year plans), prioritized by customer value segment.
+2. **High priority.** Build a structured onboarding journey with proactive check-ins at 30/90/180 days for new customers.
+3. **Medium priority.** Flag customers with a recent, sharp bill increase for a proactive value/bundle review call.
+4. **Medium priority.** Pilot network-quality investment in areas with above-average drop rates and measure the result against a control group, rather than treating it as a primary retention lever.
+5. **Medium priority.** Pilot a monthly churn-risk score to route the highest-risk decile to the retention team.
 
 ## 2. The three business questions
 
@@ -59,23 +76,7 @@ Open **http://127.0.0.1:8050**. A healthy start prints four validation lines:
 
 The app runs with `debug=False`. It needs the three CSVs at startup and internet access for the Bootstrap Icons stylesheet; it needs no database, API key or trained model file.
 
-## 4. How the app is put together
-
-`app.py` is the entry point. Its central `render_page` callback has one output — the always-present `page-content` container — and rebuilds the selected tab from the active tab, the three global filters and two click stores. That design keeps callbacks from trying to write into charts that are not currently mounted.
-
-| File | Role in the walkthrough |
-| --- | --- |
-| [`app.py`](app.py) | Layout, tabs, router callback and startup validation |
-| [`data_loader.py`](data_loader.py) | Loads the three CSVs independently; adds only a display churn label |
-| [`calculations.py`](calculations.py) | Computes the descriptive statistics and holds the fixed model results |
-| [`components.py`](components.py) | KPI cards, chart cards, tables and explanation cards |
-| [`theme.py`](theme.py) | Orange `#FF7900` on dark `#1A1A1A`, with Segoe UI typography |
-| [`pages/`](pages/) | One module per tab, in the order shown in the app |
-| [`assets/styles.css`](assets/styles.css) | Small layout and typography refinements |
-
-The sidebar Contract, Internet Service and Payment Method checklists apply **only** to Pages 1 and 2. Pages 3 and 4 have their own dropdowns, and the EDA page has its own dataset and chart controls. This scoping is deliberate: a filter from one dataset must not quietly change another.
-
-## 5. Data cleaning and provenance
+## 4. Data cleaning and provenance
 
 The cleaning decisions are documented in [`data/README.md`](data/README.md). The derived columns are already present in the supplied local CSVs; the running app reads them and adds only `ChurnLabel` for readable chart labels.
 
@@ -85,7 +86,7 @@ The cleaning decisions are documented in [`data/README.md`](data/README.md). The
 
 The four startup validation lines guard the row and churn counts. They do not guarantee that a different download with the same filename will produce identical figures, so use the named source files described in `data/README.md`.
 
-## 6. Walkthrough: churn analysis (Pages 1–2)
+## 5. Walkthrough: churn analysis (Pages 1–2)
 
 ### Page 1 - Executive Overview
 
@@ -111,7 +112,7 @@ The four startup validation lines guard the row and churn counts. They do not gu
 
 **So what?** Start with a first-year onboarding journey and a contract-upgrade push, as Page 10 marks both High priority. Treat fiber and recent bill increases as targeting signals, then pilot a bill review before assuming either causes churn.
 
-## 7. Walkthrough: usage and devices (Pages 3–4)
+## 6. Walkthrough: usage and devices (Pages 3–4)
 
 ### Page 3 - Telecom Usage & Quality
 
@@ -137,7 +138,7 @@ The four startup validation lines guard the row and churn counts. They do not gu
 
 **So what?** Price is a weak proxy for quality, so Page 10 recommends multi-factor device advice using rating, camera, battery and price. It also places 5G financing with plan upgrades in the Low-priority tier as a test, not a proven retention lever.
 
-## 8. Walkthrough: statistics, workings and model (Pages 5–7)
+## 7. Walkthrough: statistics, workings and model (Pages 5–7)
 
 ### Page 5 - Statistical Analysis
 
@@ -175,7 +176,7 @@ The four startup validation lines guard the row and churn counts. They do not gu
 
 **So what?** Use the score to rank customers for retention contact, which is the Page 10 risk-scoring pilot. Because precision is 52.3%, keep it as a measured pilot rather than a full rollout.
 
-## 9. Walkthrough: exploration and decision support (Pages 8–11)
+## 8. Walkthrough: exploration and decision support (Pages 8–11)
 
 ### Page 8 - Interactive EDA
 
@@ -224,6 +225,24 @@ The four startup validation lines guard the row and churn counts. They do not gu
 **What it tells us.** The page states what was done and what was not: no RFM because no transaction history exists, and no joins because the ID spaces differ. It also explains the test choices and model trade-offs.
 
 **So what?** The project stays defensible beyond its charts. Knowing the limits is part of presenting the work credibly.
+
+## 9. How it is built
+
+`app.py` is the entry point. Its central `render_page` callback has one output — the always-present `page-content` container — and rebuilds the selected tab from the active tab, the three global filters and two click stores. That design keeps callbacks from trying to write into charts that are not currently mounted.
+
+Raw CSVs are loaded independently, metrics are computed in one dedicated module, reusable UI pieces live in their own file, and each page renders only when its tab is active. Nothing is joined, invented or silently recalculated behind the scenes. Every chart, test statistic and recommendation is traceable to a column, a formula or a clearly labelled fixed result.
+
+| File | Role in the walkthrough |
+| --- | --- |
+| [`app.py`](app.py) | Layout, tabs, router callback and startup validation |
+| [`data_loader.py`](data_loader.py) | Loads the three CSVs independently; adds only a display churn label |
+| [`calculations.py`](calculations.py) | Computes the descriptive statistics and holds the fixed model results |
+| [`components.py`](components.py) | KPI cards, chart cards, tables and explanation cards |
+| [`theme.py`](theme.py) | Orange `#FF7900` on dark `#1A1A1A`, with Segoe UI typography |
+| [`pages/`](pages/) | One module per tab, in the order shown in the app |
+| [`assets/styles.css`](assets/styles.css) | Small layout and typography refinements |
+
+The sidebar Contract, Internet Service and Payment Method checklists apply **only** to Pages 1 and 2. Pages 3 and 4 have their own dropdowns, and the EDA page has its own dataset and chart controls. This scoping is deliberate: a filter from one dataset must not quietly change another.
 
 ## 10. RAG in n8n: Ask Questions About Private Documents
 
