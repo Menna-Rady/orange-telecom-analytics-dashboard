@@ -18,8 +18,6 @@
 
 ## 1. The Problem and the Answer
 
-This business analytics case study is not affiliated with Orange.
-
 A telecom company is losing customers and needs to know who leaves, why they leave, and what to do first. This 11-page Plotly Dash application turns three separate public datasets into a ranked, evidence-backed answer instead of a set of disconnected charts.
 
 ### Key findings
@@ -40,6 +38,8 @@ A telecom company is losing customers and needs to know who leaves, why they lea
 3. **Medium priority.** Flag customers with a recent, sharp bill increase for a proactive value/bundle review call.
 4. **Medium priority.** Pilot network-quality investment in areas with above-average drop rates and measure the result against a control group, rather than treating it as a primary retention lever.
 5. **Medium priority.** Pilot a monthly churn-risk score to route the highest-risk decile to the retention team.
+
+Unofficial portfolio project built on public datasets; not affiliated with Orange.
 
 ## 2. The three business questions
 
@@ -110,7 +110,7 @@ The four startup validation lines guard the row and churn counts. They do not gu
 
 **What it tells us.** Churn is front-loaded at 47.4% in the first 12 months, highest for fiber customers at 41.9% and electronic-check payers at 45.3%. Churners pay more ($74.44 vs $61.27) and stay shorter (17.98 vs 37.57 months); high-value customers churn at 34.24% versus 16.06% for low-value customers.
 
-**So what?** Start with a first-year onboarding journey and a contract-upgrade push, as Page 10 marks both High priority. Treat fiber and recent bill increases as targeting signals, then pilot a bill review before assuming either causes churn.
+**So what?** Start with a first-year onboarding journey and a contract-upgrade push, as Page 10 marks both High priority. Churners pay more per month ($74.44 vs $61.27) and fiber customers churn at 41.9%, so use high monthly charges and fiber service as targeting signals and pilot the Page 10 bill review before assuming either causes churn.
 
 ## 6. Walkthrough: usage and devices (Pages 3–4)
 
@@ -220,7 +220,7 @@ The four startup validation lines guard the row and churn counts. They do not gu
 
 **What you see.** Structured Q&A covers the business problem, data sources, cleaning, why the datasets are not joined, testing, the model, limitations and future work.
 
-**Why this chart.** A Q&A layout fits a page whose job is to explain decisions in words. It turns the analysis into answers an interviewer or stakeholder can follow.
+**Why this chart.** A Q&A layout fits a page whose job is to explain decisions in words. It turns the analysis into answers a stakeholder or reviewer can follow.
 
 **What it tells us.** The page states what was done and what was not: no RFM because no transaction history exists, and no joins because the ID spaces differ. It also explains the test choices and model trade-offs.
 
