@@ -248,6 +248,9 @@ The sidebar Contract, Internet Service and Payment Method checklists apply **onl
 
 ![RAG architecture](rag-n8n/architecture.png)
 
+<p align="center"><img src="rag-n8n/n8n-workflows.jpeg" width="100%" alt="The two workflows on the n8n canvas"></p>
+<p align="center"><em>The two workflows on the n8n canvas: Add Data (left) and Retrieve data (right).</em></p>
+
 Companies keep knowledge in documents that a general chatbot has never seen. This companion system lets someone ask a question in Telegram and get an answer grounded in the company's own Google Drive files, instead of a guess.
 
 It is built from two n8n workflows:
