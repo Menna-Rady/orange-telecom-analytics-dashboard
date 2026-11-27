@@ -19,10 +19,7 @@ data/*.csv
 data/*.xlsx
 cleaned_data.xlsx
 
-# Build intermediates (the published deliverables live in media/)
-video/out/
-video/remotion/out/
-video/remotion/node_modules/
+# Build intermediates and logs
 *.log
 
 # OS
