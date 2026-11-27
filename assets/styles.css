@@ -1,0 +1,33 @@
+/* Orange Smart Telecom & Device Analytics — global polish.
+   Component-level styling lives inline in components.py / pages/*.py;
+   this file only covers things inline styles can't easily reach. */
+
+body {
+  margin: 0;
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #FF7900;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #F2F2F2;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner table {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.Select-control, .dash-dropdown .Select-control {
+  border-radius: 6px !important;
+}
+
+/* Tab underline hover affordance */
+.tab--container .tab:hover {
+  cursor: pointer;
+  color: #FF7900;
+}

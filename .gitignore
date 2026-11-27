@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local configuration and secrets
+.env
+*.env
+!.env.example
+*.pem
+*.key
+
+# Source data: redistribution rights could not be verified.
+# See data/README.md for how to obtain these files yourself.
+data/*.csv
+data/*.xlsx
+cleaned_data.xlsx
+
+# Build intermediates (the published deliverables live in media/)
+video/out/
+video/remotion/out/
+video/remotion/node_modules/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
