@@ -9,7 +9,6 @@ land on scene boundaries. Requires ffmpeg/ffprobe on PATH.
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -43,6 +42,25 @@ def probe(path: Path) -> tuple[float, float, int, int]:
         float(stream.get("nb_frames") or 0),
         int(stream["width"]),
         int(stream["height"]),
+    )
+
+
+def publish_main() -> None:
+    """Re-encode the raw render so the published MP4 fits GitHub's file limit."""
+    target = MEDIA / "orange-dashboard-walkthrough.mp4"
+    run(
+        [
+            "ffmpeg", "-y", "-loglevel", "error", "-i", SOURCE,
+            "-map", "0:v:0", "-map", "0:a:0",
+            "-c:v", "libx264", "-preset", "slow", "-crf", "25",
+            "-pix_fmt", "yuv420p", "-c:a", "copy",
+            "-movflags", "+faststart", target,
+        ]
+    )
+    print(
+        f"published {target} "
+        f"({SOURCE.stat().st_size / 1024 / 1024:.1f} -> "
+        f"{target.stat().st_size / 1024 / 1024:.1f} MB)"
     )
 
 
@@ -128,9 +146,7 @@ def main() -> None:
     MEDIA.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
 
-    published = MEDIA / "orange-dashboard-walkthrough.mp4"
-    shutil.copy2(SOURCE, published)
-    print(f"published {published}")
+    publish_main()
 
     duration, frames, width, height = probe(SOURCE)
     print(f"source: {duration:.2f}s {frames:.0f} frames {width}x{height}")

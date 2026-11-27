@@ -61,6 +61,10 @@ it matters instead of inventing a key.
 | Captions | [`media/captions.srt`](media/captions.srt) | Generated from the timed narration script |
 | Script | [`video/script.md`](video/script.md) | Every spoken claim has a source in code or data |
 
+> The two MP4s are stored with **Git LFS**. Install [git-lfs](https://git-lfs.com/)
+> before cloning if you want the actual video files. The GIF, WebP and SRT work
+> without LFS.
+
 The narration uses Microsoft `en-US-AndrewNeural` in a warm instructor style.
 Audio was normalised to about **−16 LUFS**. There is no copyrighted music; the
 only soundtrack is the generated voice.
