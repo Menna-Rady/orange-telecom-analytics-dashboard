@@ -1,21 +1,18 @@
 <div align="center">
-
-<h1>Orange Smart Telecom & Device Analytics</h1>
-
-<p><em>An instructor-style walkthrough of churn, usage, device and statistics dashboards built with Plotly Dash.</em></p>
+<h1>Orange Smart Telecom & Device Analytics Dashboard</h1>
+<p><em>Churn · Usage · Devices · Statistics · RAG in n8n</em></p>
+</div>
 
 <p align="center"><img src="media/intro.gif" width="100%"></p>
 
-<p align="center"><a href="media/intro.mp4">▶ Watch the short intro (MP4)</a></p>
-
 <p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Plotly Dash" src="https://img.shields.io/badge/Plotly%20Dash-2.x-4B8BBE?logo=plotly&logoColor=white">
-  <img alt="11 pages" src="https://img.shields.io/badge/Dashboard-11%20pages-FF7900">
-  <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
+<img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/Plotly%20Dash-2.x-FF7900?logo=plotly&logoColor=white" alt="Plotly Dash">
+<img src="https://img.shields.io/badge/n8n-RAG%20workflows-EA4B71?logo=n8n&logoColor=white" alt="n8n">
+<img src="https://img.shields.io/badge/Qdrant-vector%20DB-DC244C" alt="Qdrant">
+<img src="https://img.shields.io/badge/Dashboard-11%20pages-FF7900" alt="11 pages">
+<img src="https://img.shields.io/badge/License-MIT-2E8B57" alt="MIT">
 </p>
-
-</div>
 
 ---
 
@@ -90,155 +87,153 @@ The four startup validation lines guard the row and churn counts. They do not gu
 
 ## 6. Walkthrough: churn analysis (Pages 1–2)
 
-### Page 1 — Executive Overview
+### Page 1 - Executive Overview
 
-![Executive Overview](docs/screenshots/page01_executive-overview.png)
+<p align="center"><img src="docs/screenshots/page01_executive-overview.png" width="100%" alt="Executive Overview"></p>
 
-**What you see.** Five KPI cards summarize the current Telco selection: **7,043** customers, **1,869** churned, **26.54%** churn, **$64.76** average monthly charges and **32.4** months average tenure. A donut splits retained versus churned customers, and a horizontal bar ranks contract churn from low to high: **2.83%**, **11.27%** and **42.71%**.
+**What you see.** Five KPI cards show 7,043 customers, 1,869 churned, 26.54% churn, $64.76 average monthly charges and 32.4 months average tenure. A donut splits retained and churned customers, and a bar chart ranks churn by contract type.
 
-**How to read it.** Click a donut slice or a contract bar to set a cross-filter shared with Page 2; use the clear button or switch tabs to reset it. The KPI cards change with the global filters, but the Welch and chi-square takeaways beneath the charts are fixed results from `calculations.py`.
+**Why this chart.** KPI cards give the headline in one glance, while the donut fits a simple stayed-or-left split. Horizontal bars make it easy to compare the three contract types by rate.
 
-**What it means.** Contract length is the cleanest opening signal in this dataset. A month-to-month customer churns at **42.71%**, while a two-year customer churns at **2.83%** — a gap large enough to anchor the whole project. You can see the interaction in the [contract-filter example](docs/screenshots/interaction-contract-filter.png) and the [donut cross-filter example](docs/screenshots/interaction-donut-crossfilter.png).
+**What it tells us.** Churn affects 26.54% of customers, but the risk is uneven: 2.83% on two-year contracts, 11.27% on one-year and 42.71% on month-to-month. In the month-to-month group, 1,655 of 3,875 customers churned.
 
-### Page 2 — Customer & Churn Analysis
+**So what?** Contract length is the cheapest lever in this dataset, so Page 10 puts a targeted contract-upgrade campaign first among the High-priority actions. Prioritize by customer value segment rather than treating every month-to-month customer the same.
 
-![Customer and Churn Analysis](docs/screenshots/page02_customer-churn.png)
+### Page 2 - Customer & Churn Analysis
 
-**What you see.** Seven views break the same filtered Telco slice down by tenure group, internet service, payment method, value segment, monthly charges, tenure and a tenure histogram. The charts show churn concentrated in the first 12 months (**47.4%**), among fiber customers (**41.9%**) and among electronic-check payers (**45.3%**).
+<p align="center"><img src="docs/screenshots/page02_customer-churn.png" width="100%" alt="Customer and Churn Analysis"></p>
 
-**How to read it.** Read each bar as a rate within its group, not as a share of all customers. The stacked value-segment chart reacts to filters, while the written takeaway is fixed: high-value customers churn at **34.24%** versus **16.06%** in the low-value segment. Boxplots and the tenure histogram show that churners pay more on average (**$74.44** versus **$61.27**) and have shorter tenure (**17.98** versus **37.57** months).
+**What you see.** Churn-rate bars cover tenure group, internet service, payment method and value segment, supported by boxplots and a histogram for monthly charges and tenure. The charts use the same filtered Telco selection as Page 1.
 
-**What it means.** Churn is front-loaded and associated with higher bills, fiber service and electronic-check payment. These are associations; they justify targeted pilots, not causal claims.
+**Why this chart.** Bars compare rates between groups, while boxplots show the full spread for churners and retained customers instead of only averages. The histogram shows how tenure is distributed across the customer base.
+
+**What it tells us.** Churn is front-loaded at 47.4% in the first 12 months, highest for fiber customers at 41.9% and electronic-check payers at 45.3%. Churners pay more ($74.44 vs $61.27) and stay shorter (17.98 vs 37.57 months); high-value customers churn at 34.24% versus 16.06% for low-value customers.
+
+**So what?** Start with a first-year onboarding journey and a contract-upgrade push, as Page 10 marks both High priority. Treat fiber and recent bill increases as targeting signals, then pilot a bill review before assuming either causes churn.
 
 ## 7. Walkthrough: usage and devices (Pages 3–4)
 
-### Page 3 — Telecom Usage & Quality
+### Page 3 - Telecom Usage & Quality
 
-![Telecom Usage and Service Quality](docs/screenshots/page03_telecom-usage.png)
+<p align="center"><img src="docs/screenshots/page03_telecom-usage.png" width="100%" alt="Telecom Usage and Service Quality"></p>
 
-**What you see.** This page uses the independent **100,000**-row usage dataset and its own Customer Value Segment dropdown. The default KPIs show **49.56%** churn, **57.91** average revenue, **484** average minutes, **5.96** dropped calls and **1.1** years average equipment age. Supporting views cover revenue, call quality, dropped and blocked calls, and value segments.
+**What you see.** KPIs for the independent 100,000-row usage dataset show 49.56% churn, 57.91 average revenue, 484 average minutes, 5.96 dropped calls and 1.1 years equipment age. Charts cover revenue, call quality and customer value segments.
 
-**How to read it.** The global Telco filters do not apply here. The segment bar reports the full-population rates **49.3%**, **50.3%** and **49.1%**; the [segment-filter example](docs/screenshots/interaction-segment-filter.png) shows the local control changing charts on this page only.
+**Why this chart.** Bars by segment show whether churn differs between value groups, while distribution charts reveal the shape of dropped and blocked calls. This page uses its own segment dropdown because the Telco sidebar filters cannot apply to a different dataset.
 
-**What it means.** The dropped-call result is the most useful teaching moment. Churners average **5.82** dropped calls versus **6.09** for retained customers; Welch's test gives **t = −4.83** with **p ≈ 1.38e−06**. The difference is statistically detectable at this sample size but small, and the direction is opposite to the intuitive story. The app says this plainly rather than overstating it.
+**What it tells us.** Churn is almost identical across segments at 49.3%, 50.3% and 49.1%. Churners average 5.82 dropped calls versus 6.09 for retained customers; the difference is statistically significant with t = -4.83 but small and in the opposite direction from the intuitive story.
 
-### Page 4 — Smartphone Analytics
+**So what?** Do not assume that fixing dropped calls alone will cut churn. Page 10 makes network-quality work a controlled pilot with a control group, not a primary retention lever.
 
-![Smartphone Analytics](docs/screenshots/page04_smartphones.png)
+### Page 4 - Smartphone Analytics
 
-**What you see.** The **980**-model catalogue has a local multi-brand filter. The default view reports an average price of **32,520.50** in source price units, a **56.02%** 5G share and a price–rating correlation of **0.2835**. Charts compare prices by brand, 5G price distributions and price against rating and specification fields.
+<p align="center"><img src="docs/screenshots/page04_smartphones.png" width="100%" alt="Smartphone Analytics"></p>
 
-**How to read it.** The fixed tests run on the full catalogue and do not change with the brand filter: the price-by-5G Welch result is **t = 9.77**, **p = 2.22e−21**, while **r = 0.2835** indicates only a weak price–rating relationship. The UI displays a currency-style symbol, but the source does not define a currency, so treat the numbers as source price units.
+**What you see.** The 980-model catalogue shows price by brand, price distributions for 5G versus non-5G devices and price against rating. A local brand filter changes the charts without touching the Telco or usage datasets.
 
-**What it means.** 5G models are priced differently in this catalogue, yet price is a poor proxy for rating. That is a useful warning against turning a weak correlation into a pricing rule.
+**Why this chart.** Bars rank brands by average price, boxplots compare 5G and non-5G price distributions and expose outliers, and a scatter plot is the right tool for two numeric variables. This makes price and quality easier to judge together.
+
+**What it tells us.** 5G models make up 56.02% of the catalogue and are priced differently with Welch t = 9.77, but the price-rating correlation is only r = 0.2835. Prices are reported in source price units because the source gives no currency.
+
+**So what?** Price is a weak proxy for quality, so Page 10 recommends multi-factor device advice using rating, camera, battery and price. It also places 5G financing with plan upgrades in the Low-priority tier as a test, not a proven retention lever.
 
 ## 8. Walkthrough: statistics, workings and model (Pages 5–7)
 
-### Page 5 — Statistical Analysis
+### Page 5 - Statistical Analysis
 
-![Statistical Analysis](docs/screenshots/page05_statistics.png)
+<p align="center"><img src="docs/screenshots/page05_statistics.png" width="100%" alt="Statistical Analysis"></p>
 
-**What you see.** A hypothesis table lists each test with H0, H1, the statistic, the p-value, alpha `0.05`, the decision and an interpretation. The headline rows are MonthlyCharges by churn (**t = 18.41**, **8.59e−73**), tenure by churn (**t = −34.82**, **1.20e−232**), contract by churn (**χ² = 1184.60**, **5.86e−258**), dropped calls by churn (**t = −4.83**, **≈ 1.4e−06**), price versus rating (**r = 0.284**, **p < 0.001**) and price by 5G (**t = 9.77**, **2.22e−21**).
+**What you see.** A hypothesis table lists H0, H1, the statistic, p-value, alpha 0.05, decision and interpretation for each test. Visual evidence sits below the table.
 
-**How to read it.** Pair each test with the visual evidence below the table. The note at the bottom separates statistical significance from practical significance: with **100,000** usage rows, a very small dropped-call difference can produce a tiny p-value.
+**Why this chart.** A table is the right format because every test needs several fields side by side. Pairing each row with a chart keeps the statistic connected to the pattern that produced it.
 
-**What it means.** Contract, tenure and monthly charges carry strong, consistent signals in the Telco data. The dropped-call result reminds you to read the sign and the effect size, not just the p-value.
+**What it tells us.** Contract versus churn (chi-square 1184.60), tenure (t = -34.82) and monthly charges (t = 18.41) are strong signals. Dropped calls and price-rating are statistically detectable but small, so a tiny p-value on 100,000 rows does not mean a big effect.
 
-### Page 6 — Analytical Workings
+**So what?** Act first on the strongest, most direct signals and keep weaker findings as supporting evidence. That is why Page 10 ranks contract and tenure above quality and device ideas.
 
-![Analytical Workings](docs/screenshots/page06_calculations.png)
+### Page 6 - Analytical Workings
 
-**What you see.** Five worked cards show numerator, denominator, formula, result and business interpretation: **1,869 / 7,043 → 26.54%**, **456,117 / 7,043 → $64.76**, **1,655 / 3,875 → 42.71%**, **549 / 980 → 56.02%** and **49,562 / 100,000 → 49.56%**. A descriptive table gives mean, median, min, max and standard deviation for the key variables.
+<p align="center"><img src="docs/screenshots/page06_calculations.png" width="100%" alt="Analytical Workings"></p>
 
-**How to read it.** Follow one card from raw counts to the displayed percentage before moving on. The final worked example reconciles the fixed confusion matrix — TP **295**, FP **269**, FN **79**, TN **766** — to accuracy **75.30%**, precision **52.30%**, recall **78.88%** and F1 **0.629** on **1,409** test rows.
+**What you see.** Worked cards show numerator, denominator, formula, result and business meaning, such as 1,869 / 7,043 = 26.54%. A descriptive statistics table and the confusion-matrix arithmetic sit below them.
 
-**What it means.** This page is the arithmetic audit trail. If a headline number on an earlier page surprises you, its derivation is here.
+**Why this chart.** Step cards work better than charts here because the goal is an audit trail anyone can follow with a calculator. The descriptive table adds the spread behind the headline averages.
 
-### Page 7 — Predictive Model
+**What it tells us.** Every headline number on the earlier pages can be rebuilt from raw counts, including 1,655 / 3,875 = 42.71% and 549 / 980 = 56.02%. The model section also reconciles TP 295, FP 269, FN 79 and TN 766 to accuracy 75.30%, precision 52.30%, recall 78.88% and F1 0.629 on 1,409 test rows.
 
-![Predictive Model](docs/screenshots/page07_predictive-model.png)
+**So what?** Stakeholders can challenge any number and see where it came from. That builds the trust needed before budget is committed.
 
-**What you see.** Six cards report the fixed model results: **75.3%** accuracy, **52.3%** precision, **78.8%** recall, **0.629** F1, **0.844** AUC and Logistic Regression. A heatmap shows the confusion matrix, and a signed coefficient chart puts tenure and monthly charges at the protective end and fiber service at the risk end.
+### Page 7 - Predictive Model
 
-**How to read it.** Recall matters when missing a churner costs more than sending an unnecessary retention offer. The coefficient directions are presented as directional evidence from an earlier model run, not as coefficients refitted here.
+<p align="center"><img src="docs/screenshots/page07_predictive-model.png" width="100%" alt="Predictive Model"></p>
 
-**What it means.** The model is useful for a discussion about trade-offs, but it is a benchmark artifact. This repository contains **no** training code and does **not** retrain at runtime.
+**What you see.** Six metric cards report 75.3% accuracy, 52.3% precision, 78.8% recall, F1 0.629, AUC 0.844 and Logistic Regression. A confusion-matrix heatmap and a signed coefficient chart show errors and drivers.
+
+**Why this chart.** The heatmap shows what kind of mistakes the model makes, while signed bars show both direction and strength for each driver. Together they explain the trade-off behind a single accuracy number.
+
+**What it tells us.** The model catches 78.8% of churners, but only 52.3% of the customers it flags really leave. Tenure and monthly charges sit at the protective end, fiber service at the risk end, and these results come from a fixed earlier run because the app does not retrain.
+
+**So what?** Use the score to rank customers for retention contact, which is the Page 10 risk-scoring pilot. Because precision is 52.3%, keep it as a measured pilot rather than a full rollout.
 
 ## 9. Walkthrough: exploration and decision support (Pages 8–11)
 
-### Page 8 — EDA
+### Page 8 - Interactive EDA
 
-![Interactive EDA](docs/screenshots/page08_eda.png)
+<p align="center"><img src="docs/screenshots/page08_eda.png" width="100%" alt="Interactive EDA"></p>
 
-**What you see.** Four dropdowns choose a dataset, chart type, X column and Y column. Supported views include histogram, boxplot, scatter and a Pearson correlation heatmap. A missing-value summary sits beside the graph.
+**What you see.** Pickers choose the dataset, chart type, X and Y, with histogram, boxplot, scatter and correlation heatmap views plus a missing-value summary.
 
-**How to read it.** Switching datasets resets X and Y to sensible defaults; large scatter plots are sampled for responsiveness. Every control and the graph live inside this page, so they cannot collide with the global filters.
+**Why this chart.** Each chart type answers a different question: histogram for one variable, boxplot for groups, scatter for two numbers and heatmap for many correlations at once. The pickers keep those choices explicit.
 
-**What it means.** EDA is the bridge between cleaning and formal testing: use it to inspect distributions, missingness and obvious groups before trusting a statistic.
+**What it tells us.** This is where you inspect distributions, missing values and groups before trusting any statistic. It surfaces data-quality issues that a polished KPI card can hide.
 
-### Page 9 — Insights and Traceability
+**So what?** Analysts and stakeholders can explore their own questions and spot problems before decisions are made. Treat it as preparation for the formal tests, not as a source of new claims.
 
-![Insights and Traceability](docs/screenshots/page09_insights.png)
+### Page 9 - Insights and Traceability
 
-**What you see.** Seven cards repeat a consistent structure — finding, insight, business meaning, evidence and recommendation — followed by a traceability table naming the dataset, columns, visual, method and result behind each claim.
+<p align="center"><img src="docs/screenshots/page09_insights.png" width="100%" alt="Insights and Traceability"></p>
 
-**How to read it.** The claims are fixed, not live filter outputs. Examples include contract churn **42.71%** versus **2.83%** with **χ² = 1184.60**, shorter tenure for churners (**17.98** versus **37.57** months), higher bills for churners (**$74.44** versus **$61.27**), a **56.02%** 5G share, price-by-5G **t = 9.77** and AUC **0.844**.
+**What you see.** Seven insight cards repeat finding, insight, business meaning, evidence and recommendation, followed by a traceability table naming dataset, columns, visual, method and result.
 
-**What it means.** A stakeholder should be able to challenge any insight and find the evidence path immediately. That is the point of the traceability table.
+**Why this chart.** A fixed card structure forces every claim to carry its evidence, and a table is the cleanest way to trace a claim back to its source. The repeated format makes comparisons quick.
 
-### Page 10 — Recommendations
+**What it tells us.** The full set of findings appears in one place, each tied to its test or calculation. That includes the contract gap, the tenure pattern, the bill difference and the device results.
 
-![Recommendations](docs/screenshots/page10_recommendations.png)
+**So what?** Decision makers can verify a claim in seconds instead of taking it on trust. If a claim cannot be traced, it does not belong in the recommendation list.
 
-**What you see.** Seven priority-tagged cards pair each problem with evidence, a recommended action, expected business impact and the reason for the priority. High priority goes to month-to-month conversion and a first-year onboarding journey; medium priority covers bill review, a controlled network-quality pilot and risk scoring; low priority covers 5G financing and multi-factor device recommendations.
+### Page 10 - Recommendations
 
-**How to read it.** Every action is framed as a pilot. The tests show association, not causation, and the priority labels rank evidence strength and directness rather than proven financial return.
+<p align="center"><img src="docs/screenshots/page10_recommendations.png" width="100%" alt="Recommendations"></p>
 
-**What it means.** Recommendations should be specific enough to test and modest enough to be honest.
+**What you see.** Seven priority-tagged cards pair each problem with evidence, action, expected impact and the reason for the priority. The opening note states that all recommendations come from associations, not proven causes.
 
-### Page 11 — Project Defense
+**Why this chart.** Cards grouped by priority turn the analysis into a roadmap instead of a list of findings. The reason field explains why an idea sits in one tier rather than another.
 
-![Project Defense](docs/screenshots/page11_defense.png)
+**What it tells us.** High priority covers month-to-month conversion and a first-year onboarding journey. Medium covers a bill review, a network-quality pilot and a churn-risk score; Low covers 5G financing with plan upgrades and multi-factor device recommendations.
 
-**What you see.** Interview-preparation material covering the business problem, data sources, cleaning, why the datasets were not joined, EDA, testing, the model, insights, limitations, future work and a Q&A section.
+**So what?** The company knows what to do first and how to test it. Every action is a pilot because the tests show association, not proven cause.
 
-**How to read it.** Use it as a checklist for explaining design decisions under questioning. It covers why Welch's test is appropriate here, why RFM is absent without transaction history, and why joining unrelated ID spaces would fabricate relationships.
+### Page 11 - Project Defense
 
-**What it means.** A portfolio project should be defensible beyond its charts: know what you did, what you did not do and why.
+<p align="center"><img src="docs/screenshots/page11_defense.png" width="100%" alt="Project Defense"></p>
 
-## 10. RAG in n8n: the companion system
+**What you see.** Structured Q&A covers the business problem, data sources, cleaning, why the datasets are not joined, testing, the model, limitations and future work.
+
+**Why this chart.** A Q&A layout fits a page whose job is to explain decisions in words. It turns the analysis into answers an interviewer or stakeholder can follow.
+
+**What it tells us.** The page states what was done and what was not: no RFM because no transaction history exists, and no joins because the ID spaces differ. It also explains the test choices and model trade-offs.
+
+**So what?** The project stays defensible beyond its charts. Knowing the limits is part of presenting the work credibly.
+
+## 10. RAG in n8n: Ask Questions About Private Documents
 
 ![RAG architecture](rag-n8n/architecture.png)
 
-The [`rag-n8n/`](rag-n8n/) folder documents a companion retrieval-augmented generation design: one workflow indexes private Google Drive documents into Qdrant through embeddings, and another answers Telegram questions through an agent backed by the vector store.
+Companies keep knowledge in documents that a general chatbot has never seen. This companion system lets someone ask a question in Telegram and get an answer grounded in the company's own Google Drive files, instead of a guess.
 
-Read [`rag-n8n/README.md`](rag-n8n/README.md) for the Mermaid diagrams, node order and placeholder list. The two workflow references — [`add-data.workflow.json`](rag-n8n/add-data.workflow.json) and [`retrieve-data.workflow.json`](rag-n8n/retrieve-data.workflow.json) — are **sanitized reconstructions**, not original exports. No real credentials, tokens, chat IDs, folder IDs or service URLs are published, and the workflows have not been executed against a live n8n instance.
+It is built from two n8n workflows:
 
-## 11. How to present this project
+- **Add Data (indexing):** new Google Drive documents are loaded, split into chunks, turned into vectors with OpenAI Embeddings and stored in a Qdrant vector database.
+- **Retrieve Data (answering):** a Telegram message goes to an AI Agent (Google Gemini / OpenRouter) with Simple Memory. The agent searches Qdrant for the most relevant chunks and replies in Telegram using only what it found.
 
-A clean demo follows the same order as the tabs:
-
-1. Play the intro GIF or the linked MP4, then open Page 1 and explain the **42.71%** versus **2.83%** contract gap.
-2. Click a contract bar and a donut slice to show scoped cross-filtering, then move to Page 2 for the tenure and payment breakdowns.
-3. Switch to Page 3 and explicitly say that the global filters no longer apply. Use the dropped-call result to demonstrate honest interpretation.
-4. Filter brands on Page 4, then use Pages 5 and 6 to connect each chart to a test statistic and a worked formula.
-5. On Page 7, state the model metrics and immediately state that there is no retraining in the repository.
-6. Close with Pages 9–11: traceability, pilots rather than causal claims, and the defense notes.
-
-The three interaction screenshots linked earlier are useful if you are presenting offline: [contract filter](docs/screenshots/interaction-contract-filter.png), [donut cross-filter](docs/screenshots/interaction-donut-crossfilter.png) and [segment filter](docs/screenshots/interaction-segment-filter.png).
-
-## 12. Limitations, tools and license
-
-**Scope and honesty notes**
-
-- Model metrics are fixed constants from an earlier run; the app does not train a model.
-- The smartphone source does not define a currency; values are reported in source price units.
-- The datasets are never joined because there is no valid shared key.
-- There is no RFM analysis because no dataset contains transaction or recharge history.
-- Recommendations are pilots based on association, not proven causal effects.
-- The three CSVs are excluded from the repository; a fresh clone needs the files described in `data/README.md`.
-- The n8n files are sanitized reference reconstructions, not original workflow exports.
-
-**Tools:** Python, Plotly Dash, dash-bootstrap-components, Plotly, Pandas, NumPy and SciPy. The intro GIF and MP4 were produced locally with Pillow and ffmpeg; there is no narration.
-
-**License:** [MIT](LICENSE) — Menna Rady. The third-party datasets are not included and remain subject to their own source terms.
+The workflow JSON files are sanitized reference workflows: placeholders replace every credential, token, chat ID, folder ID and Qdrant URL. See `rag-n8n/README.md` for the diagrams, node order and placeholder list.
