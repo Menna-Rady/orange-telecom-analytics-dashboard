@@ -1,0 +1,116 @@
+{
+  "name": "Orange RAG - Add Data (sanitized reference)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "add-trigger",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "search",
+        "folderId": "YOUR_GOOGLE_DRIVE_FOLDER_ID",
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "drive-search",
+      "name": "Google Drive: Search files and folders",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [220, 300],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "YOUR_GOOGLE_DRIVE_CREDENTIAL_ID",
+          "name": "Google Drive account (placeholder)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": "={{ $json.id }}",
+        "options": {}
+      },
+      "id": "drive-download",
+      "name": "Download file1",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [440, 300],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "YOUR_GOOGLE_DRIVE_CREDENTIAL_ID",
+          "name": "Google Drive account (placeholder)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collection": "YOUR_QDRANT_COLLECTION",
+        "embeddingBatchSize": 100,
+        "options": {}
+      },
+      "id": "qdrant-insert",
+      "name": "Qdrant Vector Store (insert)",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1,
+      "position": [880, 300],
+      "credentials": {
+        "qdrantApi": {
+          "id": "YOUR_QDRANT_CREDENTIAL_ID",
+          "name": "Qdrant account (placeholder)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "default-loader",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [660, 480]
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "id": "openai-embeddings",
+      "name": "OpenAI Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1,
+      "position": [660, 660],
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI account (placeholder)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [[{"node": "Google Drive: Search files and folders", "type": "main", "index": 0}]]
+    },
+    "Google Drive: Search files and folders": {
+      "main": [[{"node": "Download file1", "type": "main", "index": 0}]]
+    },
+    "Download file1": {
+      "main": [[{"node": "Qdrant Vector Store (insert)", "type": "main", "index": 0}]]
+    },
+    "Default Data Loader": {
+      "ai_document": [[{"node": "Qdrant Vector Store (insert)", "type": "ai_document", "index": 0}]]
+    },
+    "OpenAI Embeddings": {
+      "ai_embedding": [[{"node": "Qdrant Vector Store (insert)", "type": "ai_embedding", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"},
+  "pinData": {},
+  "_readme": "Sanitized reference reconstruction from the project description. No original n8n export was present in the source folder. All credential IDs, folder IDs, collection names and URLs are placeholders."
+}

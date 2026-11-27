@@ -1,0 +1,20 @@
+{
+  "name": "orange-showcase-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Walkthrough out/walkthrough.mp4 --codec=h264 --crf=22 --concurrency=8",
+    "render:no-captions": "remotion render src/index.ts Walkthrough-NoCaptions out/walkthrough-no-captions.mp4 --codec=h264 --crf=22 --concurrency=4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "typescript": "5.8.3"
+  }
+}

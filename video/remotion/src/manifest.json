@@ -1,0 +1,133 @@
+{
+  "totalDuration": 518.848,
+  "scenes": [
+    {
+      "number": 1,
+      "title": "cold open (headline)",
+      "start": 0.0,
+      "duration": 9.732,
+      "spoken": 8.832,
+      "text": "Month-to-month customers churn at forty-two point seven one percent. Two-year customers? Two point eight three. That gap is the headline of this project."
+    },
+    {
+      "number": 2,
+      "title": "title card",
+      "start": 9.732,
+      "duration": 9.516,
+      "spoken": 8.616,
+      "text": "Orange Smart Telecom and Device Analytics. An unofficial portfolio project, built on public datasets. Not affiliated with Orange."
+    },
+    {
+      "number": 3,
+      "title": "context",
+      "start": 19.248,
+      "duration": 31.516,
+      "spoken": 30.216,
+      "text": "We start with three separate public datasets, and we deliberately never join them. Telco churn has seven thousand forty-three customer rows. Telecom usage has one hundred thousand. The smartphone catalogue has nine hundred eighty. They describe different populations, different grains, and different ID spaces, so there is no honest key to join them. We keep them separate, and we say so on every page that matters. That discipline costs us a single unified customer view, but it buys honesty: no invented relationships, no misleading joins."
+    },
+    {
+      "number": 4,
+      "title": "page 1, Executive Overview",
+      "start": 50.764,
+      "duration": 36.156,
+      "spoken": 35.256,
+      "text": "This is the Executive Overview. Seven thousand forty-three Telco customers, one thousand eight hundred sixty-nine churned, a churn rate of twenty-six point five four percent. Average monthly charge is about sixty-four dollars and seventy-six cents, and average tenure is about thirty-two months. Notice the sidebar filters. They change the counts and rates on this page only. I'll click month-to-month off, and the KPIs update. Now, if I click a slice in the churn donut, the bar chart cross-filters with it. This part trips people up: the filters are scoped to the Telco pages, so they never silently filter the other datasets."
+    },
+    {
+      "number": 5,
+      "title": "page 2, Customer & Churn",
+      "start": 86.92,
+      "duration": 31.476,
+      "spoken": 30.576,
+      "text": "Page two asks where churn concentrates. Tenure groups show risk front-loaded: the median churner has ten months, versus thirty-eight for someone who stays. Fiber-optic customers churn more than DSL, and electronic-check payers churn far more than customers on automatic payment. The value-segment chart is a good lesson in checking the data: high-value customers churn at thirty-four point two four percent, while low-value customers churn at sixteen point zero six. That's the opposite of what I first expected, so the page says it plainly."
+    },
+    {
+      "number": 6,
+      "title": "page 3, Telecom Usage & Quality",
+      "start": 118.396,
+      "duration": 37.684,
+      "spoken": 36.384,
+      "text": "Page three uses the separate one-hundred-thousand-row usage dataset. Overall churn is forty-nine point five six percent. We can filter by customer value segment and look at dropped calls, blocked calls, revenue, minutes, and device age. Here's a result I want you to take away carefully. The dropped-calls t-test is significant, t equals minus four point eight three, but churned customers average five point eight two dropped calls and retained customers average six point zero nine. The difference is real at this sample size, small in absolute terms, and opposite to the intuitive story. We should not sell it as a primary churn driver."
+    },
+    {
+      "number": 7,
+      "title": "page 4, Smartphone Analytics",
+      "start": 156.08,
+      "duration": 37.188,
+      "spoken": 36.288,
+      "text": "The smartphone catalogue has nine hundred eighty models. Fifty-six point zero two percent are five-G. Prices average about thirty-two thousand five hundred, in unspecified source units, and the correlation between price and rating is only zero point two eight four. Five-G phones cost substantially more: about forty-three thousand two hundred versus eighteen thousand nine hundred, t equals nine point seven seven. There's a brand filter, and notice that the headline statistics stay fixed while the chart changes. One honest caveat: a few very expensive models pull that average, so I avoid saying every five-G phone is pricier."
+    },
+    {
+      "number": 8,
+      "title": "page 5, Statistical Analysis",
+      "start": 193.268,
+      "duration": 40.468,
+      "spoken": 39.168,
+      "text": "Page five is the statistical backbone. Welch t-tests compare monthly charges and tenure by churn. Monthly charges give t equals eighteen point four one, p about eight point six times ten to the minus seventy-three. Tenure gives t equals minus thirty-four point eight two, p about one point two times ten to the minus two hundred thirty-two. The chi-square test for contract by churn is eleven hundred eighty-four point six, p about five point nine times ten to the minus two hundred fifty-eight. We use Welch because the group variances and sizes differ. A tiny p-value tells us the pattern is unlikely under the null. It does not tell us the effect is large, or that one thing causes another."
+    },
+    {
+      "number": 9,
+      "title": "page 6, Calculations",
+      "start": 233.736,
+      "duration": 32.22,
+      "spoken": 31.32,
+      "text": "Page six shows the workings. It reconciles the churn counts, the contract percentages, and the test statistics from the same calculations module the dashboard imports. It also shows the confusion-matrix arithmetic for the model, and the dropped-calls note we just discussed. If you change a filter upstream, these audited tests stay fixed on purpose, and the page labels them as fixed. That separation between live descriptive counts and fixed inferential results is a design decision I'd keep in any rebuild. It also makes the audit trail obvious to anyone reading the code."
+    },
+    {
+      "number": 10,
+      "title": "page 7, Predictive Model",
+      "start": 265.956,
+      "duration": 41.724,
+      "spoken": 40.824,
+      "text": "Page seven is the predictive model, a logistic regression with accuracy seventy-five point three percent, precision fifty-two point three percent, and recall seventy-eight point eight percent. F-one is zero point six two nine, and A-U-C is zero point eight four four. The confusion matrix shows two hundred ninety-five true positives and seventy-nine false negatives on a fourteen-hundred-nine-row test set. For churn, recall matters: missing a customer who is about to leave usually costs more than an extra retention call. The top positive driver is fiber-optic service; the strongest negative driver is tenure. The metrics are declared audited constants in this build, so I won't claim the model retrains at runtime."
+    },
+    {
+      "number": 11,
+      "title": "page 8, Interactive EDA",
+      "start": 307.68,
+      "duration": 33.348,
+      "spoken": 32.448,
+      "text": "Page eight is the interactive EDA. You pick a dataset, a chart type, and the X and Y columns, and the page redraws live. It's the part I'd hand to a stakeholder who wants to ask their own question without editing code. The controls are local to this page, so they come and go with it and cannot break callbacks on the other tabs. That sounds small, but it's the architectural fix that makes the whole eleven-page app stable. In a live demo, that means a stakeholder can explore without me worrying that one tab will break another. It is a small architectural detail, but it is why the demo stays calm."
+    },
+    {
+      "number": 12,
+      "title": "page 9, Insights",
+      "start": 341.028,
+      "duration": 30.06,
+      "spoken": 29.16,
+      "text": "Page nine collects seven validated insights, each with a traceability row: the dataset, columns, chart, measure, method, result, business meaning, and recommendation. That table is my favorite engineering choice, because it stops an insight from floating free of its evidence. One row now reads honestly that the dropped-call gap is small and opposite to intuition. Another says high-value churn is higher than low-value churn. If a number cannot be traced back to a column and a test, I cut it from the script."
+    },
+    {
+      "number": 13,
+      "title": "page 10, Recommendations",
+      "start": 371.088,
+      "duration": 31.572,
+      "spoken": 30.672,
+      "text": "Page ten turns evidence into actions, with problem, evidence, action, expected impact, priority, and reason for each. It opens with a caveat: these are associations, not proven causes, so treat each action as a pilot and measure it. The high-priority items are contract upgrades and early-life onboarding. Medium items cover bill reviews, a measured network-quality test, and a churn-score pilot. Low-priority items are device bundling and multi-factor recommendations. I'm careful not to call any of them a guaranteed win."
+    },
+    {
+      "number": 14,
+      "title": "page 11, Project Defense",
+      "start": 402.66,
+      "duration": 30.756,
+      "spoken": 29.856,
+      "text": "Page eleven is the defense page: the interview Q and A I'd use to explain design choices. Why no joins, why Welch instead of Student's t-test, why logistic regression, what A-U-C means, why R-F-M was not built. The honest answer on R-F-M is simple: none of these datasets has transaction history, so there is nothing to score. The limitation slide says public benchmark data, not real Orange customers, and a linear model with all the constraints that brings. Those are the answers I would want if I were sitting on the other side of the table."
+    },
+    {
+      "number": 15,
+      "title": "RAG in n8n",
+      "start": 433.416,
+      "duration": 62.116,
+      "spoken": 60.816,
+      "text": "Separately, I built a RAG system in n-eight-n. Think of it as two workflows. On the left, Add Data starts manually, searches Google Drive, downloads the file, and inserts chunks into Qdrant with an OpenAI embedding model. On the right, Retrieve Data starts when a Telegram message arrives. An agent uses Google Gemini and an Open-Router chat model, keeps conversation context in simple memory, and calls a vector-store tool to answer from my private documents. The nodes appear in execution order, the connectors draw themselves, and the dots show the request path. A typical question is: what did I say about onboarding in the first twelve months? The bot answers from the retrieved passages, not from memory. Notice that indexing is a separate step. If a document changes, you re-run Add Data; the bot does not read Google Drive live on every question. That keeps the chat fast and the source set explicit. Credentials in the exported JSON are placeholders; no real tokens, folder IDs, or Qdrant URLs are published. That separation makes the source set predictable."
+    },
+    {
+      "number": 16,
+      "title": "close",
+      "start": 495.532,
+      "duration": 23.316,
+      "spoken": 22.416,
+      "text": "Eleven Dash pages, three datasets kept separate, and one question I kept coming back to: can we show the evidence, not just the result? Next I'd add reproducible model training and time-based validation. The code is on GitHub at github dot com slash Menna-Rady slash orange-telecom-analytics-dashboard. I'm Menna Rady. Unofficial portfolio project, not affiliated with Orange."
+    }
+  ]
+}
